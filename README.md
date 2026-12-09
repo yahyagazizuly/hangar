@@ -4,6 +4,7 @@
 
 <br/>
 
+[![CI](https://img.shields.io/github/actions/workflow/status/yahyagazizuly/hangar/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/yahyagazizuly/hangar/actions/workflows/ci.yml)
 [![License: Source-Available](https://img.shields.io/badge/license-source--available-c62828?style=for-the-badge)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-macOS-1f2328?style=for-the-badge&logo=apple&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?style=for-the-badge&logo=tauri&logoColor=white)
