@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e13"/>
+      <stop offset="1" stop-color="#161a21"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#0078d4" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#0078d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="path" x1="0" x2="1">
+      <stop offset="0" stop-color="#0078d4" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#3aa0ff"/>
+      <stop offset="1" stop-color="#3aa0ff" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="400" rx="20" fill="url(#glow)"/>
+
+  <!-- flight path -->
+  <path d="M700 330 C 780 300, 820 210, 900 200 S 1040 250, 1180 110" fill="none" stroke="url(#path)" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <circle cx="1180" cy="110" r="7" fill="none" stroke="#3aa0ff" stroke-width="2"/>
+  <circle cx="1180" cy="110" r="16" fill="none" stroke="#3aa0ff" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- quad -->
+  <g transform="translate(985 205) scale(5.4) translate(-16 -16)">
+    <g stroke="#d6d6d6" fill="none" stroke-linecap="round">
+      <path d="M16 16L8.5 8.5M16 16l7.5-7.5M16 16l-7.5 7.5M16 16l7.5 7.5" stroke-width="1.6"/>
+      <g stroke-width="0.8" stroke-opacity=".55">
+        <circle cx="8.5" cy="8.5" r="4.3"/><circle cx="23.5" cy="8.5" r="4.3"/>
+        <circle cx="8.5" cy="23.5" r="4.3"/><circle cx="23.5" cy="23.5" r="4.3"/>
+      </g>
+    </g>
+    <g fill="#d6d6d6">
+      <circle cx="8.5" cy="8.5" r="1.5"/><circle cx="23.5" cy="8.5" r="1.5"/>
+      <circle cx="8.5" cy="23.5" r="1.5"/><circle cx="23.5" cy="23.5" r="1.5"/>
+      <rect x="13" y="12.6" width="6" height="6.8" rx="1.6"/>
+    </g>
+    <!-- sensor cones -->
+    <path d="M16 12 L12 -4 L20 -4 Z" fill="#3aa0ff" fill-opacity="0.12"/>
+  </g>
+
+  <!-- text -->
+  <text x="80" y="150" fill="#8b949e" font-size="17" letter-spacing="6" font-weight="600">IDE FOR DRONES</text>
+  <text x="76" y="232" fill="#f0f3f6" font-size="96" font-weight="700" letter-spacing="-2">Hangar<tspan fill="#3aa0ff">.</tspan></text>
+  <text x="80" y="282" fill="#aab3bd" font-size="22">Write the flight code. See the drone in 3D. Fly it in simulation.</text>
+  <text x="80" y="314" fill="#aab3bd" font-size="22">Ship it to the real quad — with Claude Code built in.</text>
+
+  <g font-size="14" font-weight="600" letter-spacing="1">
+    <rect x="80" y="344" width="96" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="128" y="363" fill="#c9d1d9" text-anchor="middle">TAURI 2</text>
+    <rect x="186" y="344" width="96" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="234" y="363" fill="#c9d1d9" text-anchor="middle">RUST</text>
+    <rect x="292" y="344" width="96" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="340" y="363" fill="#c9d1d9" text-anchor="middle">REACT 19</text>
+    <rect x="398" y="344" width="110" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="453" y="363" fill="#c9d1d9" text-anchor="middle">THREE.JS</text>
+    <rect x="518" y="344" width="120" height="28" rx="14" fill="#0078d4" fill-opacity="0.18" stroke="#3aa0ff" stroke-opacity="0.5"/>
+    <text x="578" y="363" fill="#8cc8ff" text-anchor="middle">ARDUPILOT</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+pymavlink>=2.4
+pyyaml>=6
+# On the Raspberry Pi only:
+# gpiozero lgpio adafruit-blinka adafruit-circuitpython-tca9548a adafruit-circuitpython-vl53l0x

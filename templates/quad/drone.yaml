@@ -1,0 +1,36 @@
+# Hangar drone description.
+# Units: millimetres. Body frame: x → right, y → forward, z → up, origin = frame centre.
+# Edit this file and the 3D view updates live.
+
+name: IR-5 Quad
+frame:
+  type: quad-x
+  wheelbase_mm: 250
+  body_mm: [64, 96, 30]
+mass_g: 770
+propeller_in: 5.1
+battery: { cells: 4, capacity_mah: 5000 }
+
+# ArduPilot Quad-X motor order.
+motors:
+  - { id: 1, pos_mm: [88, 88, 0], spin: ccw }    # front right
+  - { id: 2, pos_mm: [-88, -88, 0], spin: ccw }  # back left
+  - { id: 3, pos_mm: [-88, 88, 0], spin: cw }    # front left
+  - { id: 4, pos_mm: [88, -88, 0], spin: cw }    # back right
+
+# bus: gpio:<trigger>/<echo> · mux:<TCA9548A channel> · fc:<port>  (set to your wiring)
+sensors:
+  - { id: us_front, type: hc-sr04, pos_mm: [0, 58, -6], dir: [0, 1, 0], fov_deg: 15, range_m: 4, bus: "gpio:23/24" }
+  - { id: us_back, type: hc-sr04, pos_mm: [0, -58, -6], dir: [0, -1, 0], fov_deg: 15, range_m: 4, bus: "gpio:5/6" }
+  - { id: us_left, type: hc-sr04, pos_mm: [-42, 0, -6], dir: [-1, 0, 0], fov_deg: 15, range_m: 4, bus: "gpio:17/27" }
+  - { id: us_right, type: hc-sr04, pos_mm: [42, 0, -6], dir: [1, 0, 0], fov_deg: 15, range_m: 4, bus: "gpio:22/25" }
+  - { id: tof_fl, type: vl53l0x, pos_mm: [-32, 48, 6], dir: [-1, 1, 0], fov_deg: 25, range_m: 2, bus: "mux:0" }
+  - { id: tof_fr, type: vl53l0x, pos_mm: [32, 48, 6], dir: [1, 1, 0], fov_deg: 25, range_m: 2, bus: "mux:1" }
+  - { id: tof_bl, type: vl53l0x, pos_mm: [-32, -48, 6], dir: [-1, -1, 0], fov_deg: 25, range_m: 2, bus: "mux:2" }
+  - { id: tof_br, type: vl53l0x, pos_mm: [32, -48, 6], dir: [1, -1, 0], fov_deg: 25, range_m: 2, bus: "mux:3" }
+  - { id: tof_up, type: vl53l0x, pos_mm: [0, 0, 34], dir: [0, 0, 1], fov_deg: 25, range_m: 2, bus: "mux:4" }
+  - { id: flow, type: mtf-02p, pos_mm: [0, 0, -48], dir: [0, 0, -1], fov_deg: 42, range_m: 2.5, bus: "fc:uart5" }  # check range in the datasheet
+  - { id: camera, type: camera-module-3-wide, pos_mm: [0, 46, 22], dir: [0, 1, 0], fov_deg: 102, range_m: 0.5, bus: "csi:0" }
+
+# Optional CAD model shown instead of the generated frame (STL, OBJ, GLB or GLTF, path relative to this file).
+# model: cad/drone.glb

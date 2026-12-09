@@ -1,0 +1,77 @@
+Hangar Source-Available License
+Version 1.0
+
+Copyright (c) 2025-2026 Turan-Yahya Gazizuly (github.com/yahyagazizuly).
+All rights reserved.
+
+This repository ("the Software") — including its source code, user interface, visual
+design, icons, logo, documentation, screenshots, project templates and generated data —
+is the exclusive property of the copyright holder. The Software is published so that it
+can be READ and EVALUATED. It is NOT open source.
+
+1. PERMITTED USE
+
+   You may, free of charge:
+   a) view and read the source code on GitHub;
+   b) download, build and run the Software on your own computer, solely for personal,
+      non-commercial evaluation, study or education;
+   c) quote short excerpts of the source code (no more than 30 lines in total) in
+      reviews, articles, coursework or discussions, provided the copyright holder is
+      credited by name together with a link to this repository.
+
+2. RESTRICTIONS
+
+   Without the prior written permission of the copyright holder, you may NOT:
+   a) copy, reproduce, modify, translate, adapt or create derivative works of the
+      Software or any substantial part of it, other than what section 1 allows;
+   b) distribute, publish, sublicense, sell, rent, lease or otherwise make the Software
+      or any derivative work available to any third party, whether in source or
+      compiled form;
+   c) use the Software, or any part of it, in a commercial product or service, in
+      paid work, or for any commercial advantage;
+   d) submit the Software, or a modified version of it, as your own work — including
+      in university courses, competitions, theses, hackathons or portfolios;
+   e) use the name "Hangar", its logo or its visual identity for another product;
+   f) remove, alter or obscure this license, copyright notices or attributions;
+   g) use the Software or any part of it to train, fine-tune or evaluate machine
+      learning models, or include it in datasets.
+
+   Forking the repository on GitHub is permitted only to the extent required by the
+   GitHub Terms of Service; a fork grants no additional rights.
+
+3. CONTRIBUTIONS
+
+   Any contribution you submit (issue, pull request, patch, suggestion) may be used,
+   modified and relicensed by the copyright holder without restriction or
+   compensation. Submitting a contribution does not give you any rights in the
+   Software.
+
+4. THIRD-PARTY COMPONENTS
+
+   The Software depends on third-party open-source packages (for example Tauri, React,
+   Three.js, Monaco Editor, xterm.js and their dependencies). Those packages remain
+   under their own licenses; this license covers only the work of the copyright holder.
+
+5. TERMINATION
+
+   Any use outside the terms above automatically terminates your permission to use
+   the Software. Upon termination you must delete all copies in your possession.
+
+6. NO WARRANTY. NO LIABILITY.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+   USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   THE SOFTWARE CAN GENERATE AND UPLOAD CODE THAT CONTROLS REAL AIRCRAFT. FLYING A
+   DRONE IS DANGEROUS. YOU ALONE ARE RESPONSIBLE FOR TESTING, FOR SAFE OPERATION AND
+   FOR COMPLYING WITH THE AVIATION LAWS OF YOUR COUNTRY.
+
+7. COMMERCIAL LICENSING AND PERMISSIONS
+
+   For any use not permitted above — commercial use, redistribution, integration in
+   your own product, or academic use beyond evaluation — contact the copyright holder
+   through github.com/yahyagazizuly to obtain a separate written license.

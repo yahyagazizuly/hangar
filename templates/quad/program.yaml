@@ -1,0 +1,17 @@
+# Flight program for Hangar's Program Builder. Hangar generates mission/program.py from this file.
+# Units: metres, m/s, seconds, degrees. x → right, y → forward from the take-off point and heading.
+# Blocks: takeoff, goto, move, turn, hover, speed, patrol, survey, repeat, home, land.
+
+name: Look around and come back
+speed_ms: 1         # default cruise speed
+blocks:
+  - takeoff: { alt_m: 1.5 }
+  - goto: { x_m: -1, y_m: 3 }
+  - hover: { s: 2 }
+  - repeat:
+      times: 4
+      do:
+        - turn: { deg: 90, relative: true }
+        - hover: { s: 1 }
+  - move: { forward_m: -3, right_m: 2, up_m: 0.5 }
+  - home

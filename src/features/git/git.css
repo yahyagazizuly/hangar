@@ -1,0 +1,113 @@
+/* Source Control panel + diff overlay — VS Code Dark Modern (variables from styles.css). */
+
+/* git decoration colours, as VS Code uses them */
+.gp-k { width: 14px; flex: none; text-align: center; font: 600 11px var(--mono); }
+.gp-k.M, .gp-k.T { color: #e2c08d; }
+.gp-k.A, .gp-k.R, .gp-k.C, .gp-k.\? { color: #73c991; }
+.gp-k.D { color: #c74e39; }
+.gp-k.U { color: #e4676b; }
+
+/* branch / sync bar */
+.gp-bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px 4px 12px; min-width: 0; }
+.gp-branch {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 24px; padding: 0 6px; margin-left: -6px;
+  border-radius: 5px; color: var(--text); font-weight: 600;
+}
+.gp-branch:hover { background: var(--bg3); }
+.gp-branch span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-ab { display: inline-flex; align-items: center; gap: 1px; font: 11px var(--mono); color: var(--text2); }
+.gp-dim { color: var(--text3); font-size: 11px; font-weight: 400; }
+.gp-bar .grow { flex: 1; }
+.gp-icon {
+  width: 24px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 5px; color: var(--text2);
+}
+.gp-icon:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
+.gp-icon:disabled { opacity: 0.35; }
+
+/* dropdowns / small forms */
+.gp-pop { margin: 2px 12px 6px; border: 1px solid var(--line2); border-radius: 6px; background: var(--bg2); overflow: hidden; }
+.gp-pop .gp-input { margin: 6px; width: calc(100% - 12px); }
+.gp-pop-list { max-height: 220px; overflow-y: auto; padding-bottom: 4px; }
+.gp-pop-item { width: 100%; display: flex; align-items: center; gap: 8px; padding: 4px 10px; text-align: left; color: var(--text2); }
+.gp-pop-item:hover { background: var(--bg3); color: var(--text); }
+.gp-pop-item.on { color: var(--text); }
+.gp-pop-item .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11.5px var(--mono); }
+.gp-pop-h { padding: 6px 10px 2px; font-size: 10px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); }
+
+.gp-input {
+  height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--line2); background: var(--bg1);
+  color: var(--text); outline: none; font: 12px var(--ui); min-width: 0;
+}
+.gp-input:focus { border-color: var(--accent); }
+.gp-form { display: flex; flex-direction: column; gap: 6px; padding: 2px 12px 8px; }
+.gp-form .btn { height: 26px; border-radius: 6px; }
+
+/* commit box */
+.gp-commit { padding: 4px 12px 6px; display: flex; flex-direction: column; gap: 6px; }
+.gp-msg {
+  width: 100%; min-height: 54px; max-height: 220px; resize: vertical; padding: 7px 9px; border-radius: 6px;
+  border: 1px solid var(--line2); background: var(--bg2); color: var(--text); font: 12.5px/1.4 var(--ui); outline: none;
+  user-select: text; -webkit-user-select: text;
+}
+.gp-msg:focus { border-color: var(--accent); }
+.gp-msg::placeholder { color: var(--text3); }
+.gp-commit-row { display: flex; gap: 6px; }
+.gp-commit-row .btn { height: 28px; border-radius: 6px; }
+.gp-commit-row .btn.primary { flex: 1; }
+.gp-commit-row .btn:not(.primary) { width: 30px; padding: 0; flex: none; }
+
+/* sections */
+.gp-sec {
+  width: 100%; display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 6px; text-align: left;
+  font-size: 10.5px; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3);
+}
+.gp-sec:hover { color: var(--text2); }
+.gp-sec .n { margin-left: 4px; font: 10.5px var(--mono); letter-spacing: 0; padding: 0 5px; border-radius: 8px; background: var(--bg4); color: var(--text2); }
+.gp-sec .grow { flex: 1; }
+.gp-sec .gp-acts { display: none; }
+.gp-sec:hover .gp-acts, .gp-sec:focus-within .gp-acts { display: flex; }
+
+/* file rows */
+.gp-row { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px 0 22px; color: var(--text); cursor: pointer; }
+.gp-row:hover { background: var(--bg3); }
+.gp-row .nm { flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-row .nm.D { text-decoration: line-through; color: var(--text2); }
+.gp-row .dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text3); font-size: 11px; direction: rtl; text-align: left; }
+.gp-acts { display: none; gap: 0; flex: none; }
+.gp-row:hover .gp-acts { display: flex; }
+.gp-acts .gp-icon { width: 20px; height: 20px; }
+.gp-more { padding: 2px 22px 6px; color: var(--text3); font-size: 11px; }
+
+/* confirm bar for irreversible actions */
+.gp-confirm { margin: 6px 12px; padding: 8px 10px; border-radius: 6px; border: 1px solid #f14c4c55; background: #f14c4c12; font-size: 11.5px; }
+.gp-confirm b { font-family: var(--mono); font-weight: 500; word-break: break-all; }
+.gp-confirm .row { display: flex; gap: 6px; margin-top: 8px; justify-content: flex-end; }
+.gp-confirm .btn { height: 24px; border-radius: 5px; padding: 0 10px; font-size: 11.5px; }
+.gp-confirm .btn.danger { background: #c72e2e; border-color: #c72e2e; color: #fff; }
+
+.gp-err { margin: 4px 12px 8px; padding: 7px 9px; border-radius: 6px; background: #f14c4c14; border: 1px solid #f14c4c40; color: #f0a0a0; font: 11px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; }
+.gp-hint { margin: 2px 12px 8px; padding: 6px 9px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--line2); color: var(--text2); font-size: 11.5px; }
+
+/* history */
+.gp-commit-item { padding: 4px 12px 4px 22px; cursor: pointer; }
+.gp-commit-item:hover { background: var(--bg3); }
+.gp-commit-item .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.gp-commit-item .m { display: flex; gap: 6px; align-items: center; color: var(--text3); font-size: 10.5px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.gp-commit-item .h { font-family: var(--mono); color: var(--text2); }
+.gp-ref { font: 600 9.5px var(--mono); padding: 0 4px; border-radius: 3px; background: var(--accent-dim); color: var(--accent-fg); }
+
+/* ---------------------------------------------------------------- diff overlay */
+.gd { position: fixed; inset: 0; z-index: 60; background: var(--bg2); color: var(--text); display: grid; grid-template-rows: 44px minmax(0, 1fr); font-size: 12px; }
+.gd-head { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 84px; background: var(--bg0); border-bottom: 1px solid var(--line); -webkit-app-region: drag; min-width: 0; }
+.gd-head > * { -webkit-app-region: no-drag; }
+.gd-head .grow { flex: 1; -webkit-app-region: drag; align-self: stretch; }
+.gd-brand { display: flex; gap: 8px; align-items: center; font-weight: 700; letter-spacing: 0.2em; font-size: 11.5px; color: #e8e8e8; flex: none; }
+.gd-path { font: 12px var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gd-sub { color: var(--text3); font-size: 11.5px; white-space: nowrap; }
+.gd-seg { display: flex; padding: 2px; gap: 2px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--line2); flex: none; }
+.gd-seg button { height: 22px; padding: 0 10px; border-radius: 4px; color: var(--text2); font: 600 11px var(--ui); }
+.gd-seg button.on { background: var(--bg4); color: #fff; }
+.gd-btn { height: 28px; padding: 0 10px; display: inline-flex; gap: 6px; align-items: center; border-radius: 5px; color: var(--text2); flex: none; }
+.gd-btn:hover { background: var(--bg3); color: var(--text); }
+.gd-body { min-height: 0; position: relative; }
+.gd-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text3); font-size: 12.5px; }

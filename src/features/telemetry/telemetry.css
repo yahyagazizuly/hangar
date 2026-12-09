@@ -1,0 +1,151 @@
+/* Live Telemetry panel — lives in the bottom panel (200–400 px tall) or a floating window.
+   Layout adapts with container queries, so it does not care where it is mounted. */
+
+.tl-panel {
+  container-type: size;
+  container-name: tl;
+  position: relative;
+  display: flex; flex-direction: column;
+  height: 100%; width: 100%; min-height: 0; min-width: 0;
+  background: var(--bg1); color: var(--text);
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+.tl-bar {
+  flex: none; display: flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tl-grow { flex: 1; }
+.tl-src { display: inline-flex; align-items: center; gap: 6px; color: var(--text2); font-size: 11px; white-space: nowrap; }
+.tl-src i { width: 7px; height: 7px; border-radius: 50%; background: var(--text3); }
+.tl-src.preview i { background: var(--accent-fg); }
+.tl-src.live i { background: var(--ok); box-shadow: 0 0 0 3px #4ec9b022; }
+.tl-frozen { font-size: 11px; color: var(--accent-fg); white-space: nowrap; }
+.tl-status { font-size: 11px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.tl-seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 5px; overflow: hidden; }
+.tl-seg button { height: 20px; padding: 0 7px; font: 11px var(--mono); color: var(--text2); }
+.tl-seg button + button { border-left: 1px solid var(--line2); }
+.tl-seg button:hover { background: var(--bg3); color: var(--text); }
+.tl-seg button.on { background: var(--accent-dim); color: var(--text); }
+
+.tl-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 6px; border-radius: 5px; color: var(--text2); font-size: 11px;
+}
+.tl-btn:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
+.tl-btn.on { color: var(--accent-fg); background: var(--accent-dim); }
+.tl-btn:disabled { opacity: 0.4; }
+
+.tl-pick-wrap { position: relative; }
+.tl-scrim { position: fixed; inset: 0; z-index: 20; }
+.tl-pick {
+  position: absolute; right: 0; top: 26px; z-index: 21;
+  width: 230px; max-height: 70vh; overflow: auto; padding: 4px;
+  background: var(--bg2); border: 1px solid var(--line2); border-radius: 6px;
+  box-shadow: 0 8px 24px #0008;
+}
+.tl-pick label { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 4px; }
+.tl-pick label:hover { background: var(--bg3); }
+.tl-pick input { accent-color: var(--accent); margin: 0; }
+.tl-pick span { flex: 1; }
+.tl-pick em { font-style: normal; color: var(--text3); font: 10px var(--mono); }
+.tl-pick-foot { border-top: 1px solid var(--line); margin-top: 4px; padding: 4px 6px 2px; text-align: right; }
+.tl-pick-foot button { color: var(--accent-fg); font-size: 11px; }
+
+/* ---------------------------------------------------------------- body */
+.tl-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.tl-tiles {
+  flex: none; display: flex; gap: 1px; overflow-x: auto; overflow-y: hidden;
+  background: var(--line); border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.tl-tiles::-webkit-scrollbar { display: none; }
+.tl-tile {
+  flex: 1 0 auto; min-width: 86px; display: flex; flex-direction: column; justify-content: center;
+  padding: 5px 10px; background: var(--bg1);
+}
+.tl-tile-label { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3); white-space: nowrap; }
+.tl-tile-value { display: flex; align-items: baseline; gap: 3px; font: 600 17px/1.25 var(--mono); color: var(--text); white-space: nowrap; }
+.tl-tile-value small { font-size: 10px; font-weight: 400; color: var(--text3); }
+.tl-tile-sub { font: 10px var(--mono); color: var(--text3); white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.tl-tile.dim .tl-tile-value { color: var(--text3); }
+.tl-tile.ok .tl-tile-value { color: var(--ok); }
+.tl-tile.warn .tl-tile-value { color: var(--warn); }
+.tl-tile.err .tl-tile-value { color: var(--err); }
+.tl-tile.err { box-shadow: inset 0 -2px 0 var(--err); }
+
+.tl-dot { align-self: center; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; background: var(--text3); }
+.tl-dot.ok { background: var(--ok); }
+.tl-dot.warn { background: var(--warn); }
+.tl-dot.bad { background: var(--err); }
+
+.tl-main { flex: 1; min-height: 0; display: flex; }
+.tl-charts {
+  flex: 1; min-width: 0; min-height: 0; overflow: auto;
+  display: grid; gap: 1px; background: var(--line);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-auto-rows: minmax(84px, 1fr);
+  align-content: stretch;
+}
+.tl-chart { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--bg1); padding: 3px 6px 2px; }
+.tl-chart-head { flex: none; display: flex; align-items: center; gap: 8px; height: 16px; font-size: 11px; color: var(--text2); white-space: nowrap; overflow: hidden; }
+.tl-chart-head b { font-weight: 550; color: var(--text); }
+.tl-chart-head em { font: normal 11px var(--mono); color: var(--text); }
+.tl-unit { font: 10px var(--mono); color: var(--text3); }
+.tl-legend { display: inline-flex; align-items: center; gap: 4px; font: 10px var(--mono); color: var(--text3); }
+.tl-legend i { width: 8px; height: 2px; border-radius: 1px; }
+.tl-chart canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+.tl-hint { grid-column: 1 / -1; display: grid; place-items: center; background: var(--bg1); color: var(--text3); }
+
+.tl-instruments {
+  flex: none; width: 128px; display: flex; flex-direction: column; gap: 1px;
+  border-left: 1px solid var(--line); background: var(--line);
+}
+.tl-inst { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 6px 4px; background: var(--bg1); }
+.tl-inst canvas { flex: 1; min-height: 0; width: 100%; max-width: 116px; display: block; }
+.tl-inst span { flex: none; font: 10px var(--mono); color: var(--text3); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- empty state */
+.tl-empty {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 16px; text-align: center; color: var(--text3);
+}
+.tl-empty svg { color: var(--line2); }
+.tl-empty b { color: var(--text2); font-weight: 550; }
+.tl-empty span { max-width: 420px; line-height: 1.5; }
+.tl-empty kbd {
+  display: inline-block; min-width: 16px; padding: 0 4px; margin: 0 1px;
+  border: 1px solid var(--line2); border-radius: 3px; background: var(--bg2);
+  font: 10px/15px var(--mono); color: var(--text2);
+}
+
+/* ---------------------------------------------------------------- responsive */
+/* Wide and roomy: instruments get bigger. */
+@container tl (min-width: 1100px) and (min-height: 320px) {
+  .tl-instruments { width: 170px; }
+  .tl-inst canvas { max-width: 156px; }
+}
+/* Instruments side by side when tall and narrow. */
+@container tl (max-width: 640px) {
+  .tl-btn-text { display: none; }
+  .tl-charts { grid-template-columns: 1fr; }
+  .tl-instruments { width: 96px; }
+}
+/* Very short (bottom panel squeezed): drop instruments and chart subtitles, smaller tiles. */
+@container tl (max-height: 230px) {
+  .tl-tile { padding: 3px 8px; }
+  .tl-tile-value { font-size: 14px; }
+  .tl-tile-sub { display: none; }
+  .tl-charts { grid-auto-rows: minmax(64px, 1fr); }
+}
+@container tl (max-height: 190px) {
+  .tl-instruments { display: none; }
+}
+@container tl (max-width: 420px) {
+  .tl-instruments { display: none; }
+  .tl-seg button { padding: 0 5px; }
+}

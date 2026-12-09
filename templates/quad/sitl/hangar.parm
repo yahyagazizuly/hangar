@@ -1,0 +1,38 @@
+# ArduCopter SITL set up like the real drone:
+# optical flow + downward rangefinder for position, no GPS, no RC transmitter.
+
+# Quad X
+FRAME_CLASS     1
+FRAME_TYPE      1
+
+# No GPS
+SIM_GPS1_ENABLE 0
+GPS1_TYPE       0
+
+# Simulated optical flow (MTF-02P flow part)
+SIM_FLOW_ENABLE 1
+SIM_FLOW_RND    0.02
+FLOW_TYPE       10
+
+# Simulated downward rangefinder (MTF-02P lidar part)
+RNGFND1_TYPE    1
+RNGFND1_MIN     0
+RNGFND1_MAX     8
+RNGFND1_SCALING 12.12
+RNGFND1_PIN     0
+RNGFND1_ORIENT  25
+
+# EKF3 sources: horizontal velocity from optical flow, height from baro, yaw from compass
+EK3_SRC1_POSXY  0
+EK3_SRC1_VELXY  5
+EK3_SRC1_POSZ   1
+EK3_SRC1_VELZ   0
+EK3_SRC1_YAW    1
+
+# No RC transmitter on this drone
+FS_THR_ENABLE   0
+
+# The Raspberry Pi is the only controller: if its heartbeats (hangar_hal, sysid 255, 1 Hz)
+# stop for FS_GCS_TIMEOUT seconds while armed — crash, cable, power — land.
+FS_GCS_ENABLE   5
+FS_GCS_TIMEOUT  5
